@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.10.6"
+  required_version = ">= 1.14.0"
   required_providers {
     proxmox = {
       source  = "bpg/proxmox"

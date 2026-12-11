@@ -60,6 +60,17 @@ resource "kubernetes_deployment_v1" "broker" {
           name  = "broker"
           image = var.redis_image
 
+          readiness_probe {
+            exec {
+              # redis-cli can exit successfully for error replies such as LOADING.
+              command = ["sh", "-ec", "test \"$(redis-cli -h 127.0.0.1 ping)\" = PONG"]
+            }
+
+            period_seconds    = 10
+            timeout_seconds   = 5
+            failure_threshold = 3
+          }
+
           resources {
             limits = {
               cpu    = "250m"

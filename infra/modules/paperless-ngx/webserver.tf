@@ -168,6 +168,17 @@ resource "kubernetes_deployment_v1" "webserver" {
           name  = "webserver"
           image = var.paperless_ngx_image
 
+          readiness_probe {
+            exec {
+              # Match the upstream image's HTTP health check after initialization.
+              command = ["curl", "-fs", "-S", "-L", "--max-time", "2", "http://localhost:8000"]
+            }
+
+            period_seconds    = 10
+            timeout_seconds   = 5
+            failure_threshold = 3
+          }
+
           env_from {
             config_map_ref {
               name = kubernetes_config_map_v1.webserver_env.metadata[0].name

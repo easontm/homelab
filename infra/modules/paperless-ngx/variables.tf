@@ -50,7 +50,8 @@ variable "postgres_image" {
 variable "redis_image" {
   description = "Redis container image"
   type        = string
-  default     = "docker.io/library/redis:8"
+  # RDB format 17 requires Redis 8.12; keep the patch version pinned.
+  default = "docker.io/library/redis:8.12.2"
 }
 
 variable "paperless_ngx_image" {

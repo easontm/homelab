@@ -27,6 +27,6 @@ variable "truenas_api_key" {
 
   validation {
     condition     = length(var.truenas_api_key) > 0
-    error_message = "Set TRUENAS_API_KEY or TRUENAS_READONLY_API_KEY."
+    error_message = "Set TRUENAS_API_KEY."
   }
 }

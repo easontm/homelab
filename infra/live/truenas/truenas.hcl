@@ -1,7 +1,7 @@
 locals {
   truenas_endpoint = get_env("TRUENAS_API_URL")
   # Allow an optional read-only key for planning.
-  truenas_api_key = get_env("TRUENAS_API_KEY", get_env("TRUENAS_READONLY_API_KEY", ""))
+  truenas_api_key = get_env("TRUENAS_API_KEY", "")
 }
 
 inputs = {

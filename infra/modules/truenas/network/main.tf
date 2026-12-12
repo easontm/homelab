@@ -1,4 +1,3 @@
-# Provider 1.5.13 rejects PHYSICAL in its resource configuration validator.
 # Keep physical NICs as lookups while managing their VLANs/bridges as resources.
 data "truenas_network_interface" "physical" {
   for_each = var.physical_interface_names

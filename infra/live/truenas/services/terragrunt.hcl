@@ -26,7 +26,8 @@ inputs = {
   nfs_config = {
     bindip    = [dependency.network.outputs.storage_address]
     protocols = ["NFSV4"]
-    servers   = 12
+    # Preserve TrueNAS-managed thread sizing; the provider represents it as 0.
+    servers   = 0
   }
   smb_config = {
     bindip      = [dependency.network.outputs.lan_address, dependency.network.outputs.storage_address]

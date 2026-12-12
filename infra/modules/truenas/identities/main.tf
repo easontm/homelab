@@ -26,7 +26,8 @@ resource "truenas_user" "shared" {
   smb                  = each.value.smb
   ssh_password_enabled = each.value.ssh_password_enabled
   # The provider's password argument is write-only; omitted entries preserve credentials.
-  password = lookup(var.shared_identity_passwords, each.key, null)
+  password            = lookup(var.shared_identity_passwords, each.key, null)
+  password_wo_version = each.value.password_wo_version
 
   lifecycle {
     prevent_destroy = true

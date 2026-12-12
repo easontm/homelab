@@ -3,6 +3,7 @@ variable "shared_identities" {
     uid                  = number
     gid                  = number
     password_disabled    = bool
+    password_wo_version  = optional(number)
     full_name            = optional(string)
     group_smb            = optional(bool, false)
     groups               = optional(list(number), [])

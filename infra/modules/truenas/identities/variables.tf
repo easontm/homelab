@@ -13,6 +13,15 @@ variable "shared_identities" {
   }))
 }
 
+variable "shared_identity_passwords" {
+  description = "Optional passwords keyed by shared identity name. Supply when creating password-enabled users; omit to preserve imported credentials."
+  type        = map(string)
+  default     = {}
+  nullable    = false
+  sensitive   = true
+  ephemeral   = true
+}
+
 variable "cloudsync_credential_names" {
   description = "Logical aliases mapped to existing appliance credential names."
   type        = map(string)

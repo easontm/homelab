@@ -25,7 +25,8 @@ resource "truenas_user" "shared" {
   shell                = each.value.shell
   smb                  = each.value.smb
   ssh_password_enabled = each.value.ssh_password_enabled
-  # No password supplied: preserve existing credentials during import.
+  # The provider's password argument is write-only; omitted entries preserve credentials.
+  password = lookup(var.shared_identity_passwords, each.key, null)
 
   lifecycle {
     prevent_destroy = true

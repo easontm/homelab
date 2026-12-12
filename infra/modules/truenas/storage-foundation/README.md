@@ -22,6 +22,3 @@ are relative to the dataset on which the policy is configured.
 
 The `pool` output exposes the pool name and ID. `dataset_parents` returns
 dataset names and mountpoints keyed by the caller's logical map keys.
-
-The pool and its root dataset are observed through data sources. Managed
-resources use `prevent_destroy` to protect the shared hierarchy.

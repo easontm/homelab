@@ -12,17 +12,14 @@ belongs with the workload that explains its lifecycle.
 | [Paperless](../../infra/live/k8s/paperless-ngx/) | Scanner storage, NFS/SMB exports, scanner access, and application backup jobs |
 | [Homebox](../../infra/live/k8s/homebox/) | Application database and file backup jobs |
 
-Use shared module outputs for network addresses, identities, dataset parents,
-portal IDs, and credential IDs. CSI controllers continue to own dynamically
-created volumes, targets, and directories; snapshot schedulers own individual
-snapshots. Existing Proxmox storage registrations remain client resources,
-separate from their NAS exports.
+- Use shared module outputs for network addresses, identities, dataset parents,
+  portal IDs, and credential IDs.
+- CSI controllers continue to own dynamically created volumes, targets, and
+  directories; snapshot schedulers own individual snapshots.
+- Existing Proxmox storage registrations remain client resources, separate
+  from their NAS exports.
 
 Scanner storage must exist before its StorageClass and application PVC. SMB or
 backup integrations that use a PVC directory depend on the bound PV's actual
 path, so keep them downstream of storage provisioning. Credential IDs can be
 shared without creating a second owner for the credential itself.
-
-Personal storage, unused historical datasets, and appliance bootstrap identities
-need an explicit ownership decision before adding them to a workload or shared
-component.

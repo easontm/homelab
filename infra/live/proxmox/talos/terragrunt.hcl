@@ -14,7 +14,7 @@ generate "provider" {
   contents = replace(
     file("${get_repo_root()}/infra/modules/providers.tf"),
     "  }\n}",
-    "    talos = {\n      source  = \"siderolabs/talos\"\n      version = \"0.11.0-beta.1\"\n    }\n  }\n}"
+    "    talos = {\n      source  = \"siderolabs/talos\"\n      version = \"0.11.0-beta.1\"\n    }\n    external = {\n      source  = \"hashicorp/external\"\n      version = \"~> 2.3\"\n    }\n  }\n}"
   )
 }
 

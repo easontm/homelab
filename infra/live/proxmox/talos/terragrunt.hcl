@@ -8,14 +8,29 @@ include "proxmox" {
   merge_strategy = "deep"
 }
 
-generate "provider" {
-  path      = "providers.tf"
-  if_exists = "overwrite"
-  contents = replace(
-    file("${get_repo_root()}/infra/modules/providers.tf"),
-    "  }\n}",
-    "    talos = {\n      source  = \"siderolabs/talos\"\n      version = \"0.11.0-beta.1\"\n    }\n    external = {\n      source  = \"hashicorp/external\"\n      version = \"~> 2.3\"\n    }\n  }\n}"
-  )
+generate "requirements" {
+  path              = "versions.tf.json"
+  if_exists         = "overwrite"
+  disable_signature = true
+
+  contents = jsonencode({
+    terraform = {
+      required_version = include.proxmox.locals.terraform_version_constraint
+      required_providers = merge(
+        include.proxmox.locals.common_providers,
+        {
+          talos = {
+            source  = "siderolabs/talos"
+            version = "0.11.0-beta.1"
+          }
+          external = {
+            source  = "hashicorp/external"
+            version = "~> 2.3"
+          }
+        }
+      )
+    }
+  })
 }
 
 terraform {

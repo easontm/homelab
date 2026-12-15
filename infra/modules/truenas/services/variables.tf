@@ -42,3 +42,12 @@ variable "iscsi_portal" {
     listen_ips = list(string)
   })
 }
+
+variable "iscsi_initiators" {
+  type = list(
+    object({
+      comment    = string
+      initiators = list(string)
+    })
+  )
+}

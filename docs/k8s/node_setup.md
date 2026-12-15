@@ -1,5 +1,9 @@
 # Kubernetes Node Setup
 
+This is the process I used for setting up k8s nodes on Ubuntu VMs. I haven't been
+using this recently, as I have been using Talos instead, but I'm leaving it here
+for reference and backup.
+
 1. Set up a static IP
    1. Edit `/etc/netplan/50-cloud-init.yaml`
 ```yaml

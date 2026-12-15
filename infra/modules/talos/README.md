@@ -23,8 +23,32 @@ or by getting the `talosctl` config first, then running
 talosctl --nodes $CONTROL_PLANE_IP kubeconfig
 ```
 
-If you want to use iSCSI, you'll need to set up `talosctl` regardless because
-that's how we get the initiator names:
+### iSCSI initiator names
+
+Install `talosctl` (compatible with the configured Talos version) and Python 3
+on the machine running Terraform/OpenTofu before planning or applying this
+module. Both commands must be available on `PATH`. The Talos image must include
+the `iscsi-tools` extension as described above, and the runner must be able to
+reach the Talos API endpoints and nodes.
+
+The module reads each node's initiator name and exposes an `iscsi_initiators`
+output: a map of node IP addresses to IQNs. From the live Talos directory:
+
+```shell
+terragrunt output -json iscsi_initiators
+```
+
+The lookup uses the module-generated Talos credentials, so no existing local
+talosconfig is required. It runs after configuration and bootstrap on first
+apply, retrying for up to five minutes per node while nodes become ready. Each
+command has a ten-second timeout.
+
+Lookups run again during state refresh, so subsequent plans also require API
+access. A node that cannot provide its initiator name within five minutes fails
+the lookup instead of returning an empty IQN. Replacing or resetting a node can
+change its IQN; update any storage target allowlists accordingly.
+
+To read an initiator manually using your own talosconfig:
 
 ```shell
 talosctl read /etc/iscsi/initiatorname.iscsi -n $NODE_IP

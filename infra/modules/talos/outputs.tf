@@ -8,6 +8,13 @@ output "worker_nodes" {
   value       = [for k, v in var.node_data.workers : k]
 }
 
+output "iscsi_initiators" {
+  description = "iSCSI initiator IQNs keyed by node IP"
+  value = nonsensitive({
+    for ip, source in data.external.iscsi_initiator : ip => source.result.iqn
+  })
+}
+
 output "kubeconfig" {
   description = "Kubeconfig for the Talos cluster"
   sensitive   = true

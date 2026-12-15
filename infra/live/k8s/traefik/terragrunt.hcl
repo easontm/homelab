@@ -15,7 +15,7 @@ inputs = {
     "${get_terragrunt_dir()}/.kube/config",
     "${get_env("HOME")}/.kube/config",
   ]
-  chart_version = "42.2.0"
+  chart_version = "43.3.0"
 
   domain_name      = local.traefik_vars.domain
   forward_auth_url = "http://authelia.authelia.svc.cluster.local/api/authz/forward-auth"
